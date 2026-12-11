@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-winter>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/web/scan-poster.jpg">
+<link rel="preload" as="image" href="assets/web/app-receipt.jpg">
 <style>
 /* Budgefy. Exact, quiet, a little warm. The world: a thermal receipt and the app's black screen.
    Graphite surfaces, one orange accent, figures in mono like a till roll. */
@@ -109,23 +109,51 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
 @media (max-width: 860px) { .nav__links { display: none; } .nav .btn { margin-left: auto; } }
 
 /* the phone: a plain black bezel, a neutral shadow */
-.phone { position: relative; aspect-ratio: 600 / 1300; border-radius: 48px; padding: 10px; background: #0b0b0c; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 40px 80px -32px rgba(0,0,0,.9); }
-.phone__screen { position: relative; height: 100%; border-radius: 38px; overflow: hidden; background: #000; }
+.phone { position: relative; border-radius: 48px; padding: 10px; background: #0b0b0c; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 40px 80px -32px rgba(0,0,0,.9); }
+.phone__screen { position: relative; aspect-ratio: 600 / 1304; border-radius: 38px; overflow: hidden; background: #000; }
 .phone__screen > video, .phone__screen > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
-/* hero: text on the left, the real scan running on the right and past the fold */
-.hero { padding: 96px 0 0; border-bottom: 1px solid var(--line); overflow: hidden; }
-.hero__in { display: grid; grid-template-columns: 1fr 440px; gap: 64px; align-items: start; }
-.hero__text { padding: 48px 0 96px; }
-.hero h1 { font-size: clamp(44px, 5.6vw, 72px); line-height: 1.03; letter-spacing: -0.035em; max-width: 12ch; }
-.hero .sub { margin-top: 24px; }
-.hero__cta { display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
-.hero__media { position: relative; height: 640px; }
-.hero__media .phone { width: 360px; margin-left: auto; }
-.film-toggle { display: inline-flex; align-items: center; gap: 8px; height: 32px; margin-top: 56px; padding: 0; border: 0; background: none; color: var(--ink-3); font: 400 13px var(--mono); cursor: pointer; transition: color .2s; }
-.film-toggle:hover { color: var(--ink); }
-.film-toggle svg { width: 12px; height: 12px; }
-.film-toggle[aria-pressed="true"] .i-play, .film-toggle[aria-pressed="false"] .i-pause { display: none; }
+/* hero: the claim, then one Tesco receipt going from paper to the app to its categories */
+.hero { padding: 88px 0 104px; border-bottom: 1px solid var(--line); overflow: clip; }
+.hero__head { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; align-items: end; }
+.hero h1 { font-size: clamp(44px, 5.6vw, 72px); line-height: 1.03; letter-spacing: -0.035em; max-width: 13ch; }
+.hero__cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.flow { display: grid; grid-template-columns: minmax(0, 300px) minmax(48px, 1fr) 280px minmax(48px, 1fr) minmax(0, 360px); align-items: center; margin-top: 88px; }
+.flow .paper { padding: 28px 24px 32px; font-size: 12.5px; }
+.flow .paper ol { margin-top: 16px; padding: 10px 0; }
+.flow .paper li { padding: 3px 8px; }
+.flow__link { position: relative; height: 16px; margin: 0 16px; }
+.flow__link::before { content: ""; position: absolute; left: 0; right: 4px; top: 50%; height: 1px; background: var(--line-2); }
+.flow__link::after { content: ""; position: absolute; right: 2px; top: 50%; width: 8px; height: 8px; border-top: 1px solid var(--ink-3); border-right: 1px solid var(--ink-3); transform: translateY(-50%) rotate(45deg); }
+.flow__link span { position: absolute; inset: 0; }
+.flow__link span::before { content: ""; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--accent); opacity: 0; transition: opacity .3s; }
+.flow.is-running .flow__link span { animation: travel 1.2s var(--ease) infinite; }
+.flow.is-running .flow__link span::before { opacity: 1; }
+@keyframes travel { from { transform: translateX(0); } to { transform: translateX(calc(100% - 12px)); } }
+.tree { position: relative; padding: 24px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -40px rgba(0,0,0,.9); }
+.tree__head { display: flex; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.tree__cat { display: grid; grid-template-columns: 8px 1fr auto; gap: 10px; align-items: center; margin-top: 20px; font-weight: 500; }
+.tree__cat i { width: 8px; height: 8px; border-radius: 50%; }
+.tree__cat b { font: 500 15px var(--mono); font-variant-numeric: tabular-nums; }
+.tree ul { list-style: none; padding: 4px 0 0 18px; margin: 0; }
+.tree li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; color: var(--ink-2); transition: opacity .4s var(--ease), color .4s var(--ease); }
+.tree li span:last-child { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.flow.js .tree li { opacity: .25; }
+.flow.js .tree li.is-in { opacity: 1; }
+.tree li.is-new { color: var(--ink); }
+.tree__total { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.tree__total b { font: 500 18px var(--mono); }
+
+/* winter: falling snow over the page and a little snow lying on the things that hold content */
+.snow { position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; pointer-events: none; display: none; }
+[data-winter] .snow { display: block; }
+[data-winter] .phone::before, [data-winter] .card::before, [data-winter] .paper::before, [data-winter] .tree::before {
+  content: ""; position: absolute; z-index: 2; left: 12px; right: 12px; top: -9px; height: 18px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Cpath fill='%23f3f5f9' d='M0 9C10 3 22 2 32 6C42 1 58 1 66 6C76 2 90 3 100 7C108 4 116 5 120 9V12C112 13 108 17 103 13C96 12 88 12 80 12C74 12 72 17 66 15C62 13 56 12 48 12C38 12 34 15 28 12C18 11 8 13 0 12Z'/%3E%3C/svg%3E") repeat-x 0 0 / 120px 18px;
+  border-radius: 9px 9px 4px 4px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35));
+}
+[data-winter] .phone::before { left: 22px; right: 22px; top: -7px; }
+[data-winter] .card::before { left: 16px; right: 16px; }
 
 /* sections */
 .sec { padding: 128px 0; border-bottom: 1px solid var(--line); }
@@ -143,7 +171,7 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
 .step:not(.is-on) p { color: var(--ink-3); }
 .step__shot { display: none; }
 .how__pin { position: sticky; top: 64px; height: calc(100vh - 64px); display: grid; place-items: center; }
-.how__pin .phone { width: min(320px, 90%); }
+.how__pin .phone { width: min(320px, 90%, calc((100vh - 140px) * 600 / 1304 + 20px)); }
 .screens > img { opacity: 0; transition: opacity .5s var(--ease); }
 .screens > img.is-on { opacity: 1; }
 
@@ -177,7 +205,7 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
 
 /* features: two wide rows, then three in a row */
 .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.card { position: relative; overflow: hidden; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; }
+.card { position: relative; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; }
 .card__text { padding: 32px 32px 0; }
 .card__text p { margin-top: 8px; color: var(--ink-2); max-width: 30rem; }
 .card__screen { margin: 32px auto 0; width: 280px; height: 360px; overflow: hidden; border-radius: 36px 36px 0 0; border: 8px solid #0b0b0c; border-bottom: 0; background: #000; }
@@ -201,7 +229,7 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
 .faq details p { padding: 0 48px 24px 0; color: var(--ink-2); max-width: 40rem; }
 
 /* the close */
-.close { padding: 128px 0 0; overflow: hidden; }
+.close { padding: 128px 0 112px; overflow: clip; }
 .close__in { display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: end; }
 .close h2 { font-size: clamp(44px, 6vw, 80px); line-height: 1.02; letter-spacing: -0.035em; max-width: 12ch; }
 .close .sub { margin-top: 24px; }
@@ -209,8 +237,9 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
 .qr { display: flex; align-items: center; gap: 16px; }
 .qr img { width: 88px; height: 88px; padding: 6px; border-radius: 10px; background: #fff; }
 .qr p { max-width: 14rem; }
-.close__phones { display: grid; grid-template-columns: repeat(3, 280px); justify-content: center; gap: 40px; height: 420px; margin-top: 96px; overflow: hidden; }
-.close__phones .phone:nth-child(2) { margin-top: -40px; }
+.close__phones { display: flex; justify-content: center; align-items: flex-end; gap: 40px; margin-top: 96px; }
+.close__phones .phone { width: 240px; }
+.close__phones .phone:nth-child(2) { width: 280px; }
 
 /* footer */
 .foot { border-top: 1px solid var(--line); padding: 64px 0 48px; background: var(--deep); }
@@ -227,17 +256,12 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
 .bar-cta .btn { width: 100%; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 12px 32px -8px rgba(0,0,0,.8); }
 
 /* one entrance on load */
-.hero__text > *, .hero__media { animation: enter .7s var(--ease) both; }
-.hero__text > :nth-child(2) { animation-delay: .05s; } .hero__text > :nth-child(3) { animation-delay: .1s; } .hero__text > :nth-child(4) { animation-delay: .15s; }
-.hero__media { animation-delay: .12s; }
+.hero h1, .hero__side, .flow { animation: enter .7s var(--ease) both; }
+.hero__side { animation-delay: .06s; } .flow { animation-delay: .14s; }
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 
 @media (max-width: 1023px) {
-  .hero__in { grid-template-columns: 1fr; gap: 0; }
-  .hero__text { padding: 0 0 64px; }
-  .hero__media { height: 560px; }
-  .hero__media .phone { width: 300px; margin-inline: auto; }
-  .film-toggle { margin-top: 32px; }
+  .hero__head { grid-template-columns: 1fr; gap: 24px; }
   .sec { padding: 96px 0; }
   .sec__head { grid-template-columns: 1fr; gap: 24px; margin-bottom: 56px; }
   .sec__head .sub { justify-self: start; }
@@ -255,18 +279,27 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
   .feat__row { grid-template-columns: 1fr 1fr; }
   .faq { grid-template-columns: 1fr; gap: 40px; }
   .close__in { grid-template-columns: 1fr; gap: 40px; }
-  .close__phones { grid-template-columns: repeat(3, 220px); gap: 24px; height: 340px; }
+  .close__phones { gap: 24px; }
+  .close__phones .phone { width: 200px; }
+  .close__phones .phone:nth-child(2) { width: 232px; }
   .foot__in { grid-template-columns: 1fr 1fr 1fr; }
   .foot__in > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 1199px) and (min-width: 900px) {
+  .flow { grid-template-columns: minmax(0, 300px) minmax(72px, 1fr) 240px minmax(72px, 1fr) minmax(0, 340px); }
+}
+@media (max-width: 899px) {
+  .flow { grid-template-columns: 1fr; justify-items: center; margin-top: 64px; }
+  .flow .paper { width: min(340px, 100%); }
+  .flow__link { width: 56px; margin: 32px 0; transform: rotate(90deg); }
+  .flow__phone { width: 260px; }
+  .tree { width: min(400px, 100%); }
 }
 @media (max-width: 639px) {
   .hero { padding-top: 48px; }
   .hero h1 { font-size: 40px; }
   .hero .sub { font-size: 17px; }
   .hero__cta .btn { flex: 1 1 100%; }
-  .hero__text { padding-bottom: 48px; }
-  .hero__media { height: 440px; }
-  .hero__media .phone { width: 260px; }
   .sec { padding: 80px 0; }
   .h2 { font-size: 34px; }
   .step { grid-template-columns: 1fr; padding: 40px 0; }
@@ -284,9 +317,10 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
   .close h2 { font-size: 40px; }
   .close__act { flex-direction: column; align-items: stretch; }
   .qr { display: none; }
-  .close__phones { grid-template-columns: 240px; height: 300px; margin-top: 64px; }
+  .close { padding-bottom: 80px; }
+  .close__phones { margin-top: 64px; }
   .close__phones .phone:not(:nth-child(2)) { display: none; }
-  .close__phones .phone:nth-child(2) { margin-top: 0; }
+  .close__phones .phone:nth-child(2) { width: 240px; }
   .foot__in { grid-template-columns: 1fr 1fr; }
   .foot { padding-bottom: 112px; }
   .bar-cta { display: block; transition: transform .3s var(--ease), opacity .3s var(--ease); }
@@ -300,6 +334,7 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
 <header class="nav">
   <div class="wrap nav__in">
@@ -316,27 +351,56 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero__in">
-      <div class="hero__text">
+    <div class="wrap">
+      <div class="hero__head">
         <h1 id="hero-h">Snap a receipt. See where every penny went</h1>
-        <p class="sub">Budgefy reads each item and price on a receipt, files every item under its own category and keeps your monthly budget up to date. Free for iPhone.</p>
-        <div class="hero__cta">
-          <a class="btn btn--primary" href="https://apps.apple.com/app/id6766124317">Download on the App Store</a>
-          <a class="btn btn--quiet" href="#how">How it works</a>
-        </div>
-        <button class="film-toggle" id="film-toggle" type="button" aria-pressed="true">
-          <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.5" height="9" rx=".5"/><rect x="7.5" y="1.5" width="2.5" height="9" rx=".5"/></svg>
-          <svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z"/></svg>
-          <span>Pause the scan</span>
-        </button>
-      </div>
-      <div class="hero__media">
-        <div class="phone">
-          <div class="phone__screen">
-            <video id="film" autoplay muted loop playsinline preload="auto" poster="assets/web/scan-poster.jpg" aria-label="A Carrefour receipt being scanned in Budgefy">
-              <source src="assets/web/scan-film.mp4" type="video/mp4">
-            </video>
+        <div class="hero__side">
+          <p class="sub">Budgefy reads each item and price on a receipt, files every item under its own category and keeps your monthly budget up to date. Free for iPhone.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="https://apps.apple.com/app/id6766124317">Download on the App Store</a>
+            <a class="btn btn--quiet" href="#how">How it works</a>
           </div>
+        </div>
+      </div>
+      <div class="flow" id="flow">
+        <div class="paper" role="img" aria-label="A Tesco receipt from 10 December: eleven items, total £26.93">
+          <p class="paper__shop">TESCO</p>
+          <p class="paper__meta">10/12/2026&nbsp;&nbsp;18:42</p>
+          <ol>
+              <li data-sub="s-dairy"><span>SS MILK 2.272L</span><span>1.65</span></li>
+              <li data-sub="s-bakery"><span>HOVIS WHOLEMEAL</span><span>1.40</span></li>
+              <li data-sub="s-eggs"><span>FR EGGS X12</span><span>3.10</span></li>
+              <li data-sub="s-meat"><span>CHICKEN FILLETS 650G</span><span>5.25</span></li>
+              <li data-sub="s-veg"><span>BANANAS X5</span><span>0.78</span></li>
+              <li data-sub="s-veg"><span>TENDERSTEM</span><span>1.50</span></li>
+              <li data-sub="s-dairy"><span>CATHEDRAL CITY 350G</span><span>3.75</span></li>
+              <li data-sub="s-dairy"><span>GREEK STYLE YOG</span><span>1.30</span></li>
+              <li data-sub="s-pasta"><span>PENNE 500G</span><span>0.75</span></li>
+              <li data-sub="s-clean"><span>FAIRY LIQUID</span><span>1.95</span></li>
+              <li data-sub="s-paper"><span>ANDREX X9</span><span>5.50</span></li>
+          </ol>
+          <p class="paper__total"><span>TOTAL</span><span>£26.93</span></p>
+        </div>
+        <div class="flow__link" aria-hidden="true"><span></span></div>
+        <div class="phone flow__phone"><div class="phone__screen"><img src="assets/web/app-receipt.jpg" alt="The same Tesco receipt in Budgefy, every item with its own category" width="600" height="1304" fetchpriority="high"></div></div>
+        <div class="flow__link" aria-hidden="true"><span></span></div>
+        <div class="tree" aria-label="Where the £26.93 went">
+          <p class="tree__head"><span>Tesco</span><span class="mono">11 items</span></p>
+          <p class="tree__cat"><i style="background:#4cc38a"></i><span>Groceries</span><b>£19.48</b></p>
+          <ul>
+            <li id="s-dairy"><span>Dairy</span><span>£6.70</span></li>
+            <li id="s-meat"><span>Meat &amp; poultry</span><span>£5.25</span></li>
+            <li id="s-eggs"><span>Eggs</span><span>£3.10</span></li>
+            <li id="s-veg"><span>Fruits &amp; vegetables</span><span>£2.28</span></li>
+            <li id="s-bakery"><span>Bakery</span><span>£1.40</span></li>
+            <li id="s-pasta"><span>Pasta, rice &amp; grains</span><span>£0.75</span></li>
+          </ul>
+          <p class="tree__cat"><i style="background:#5aa9e6"></i><span>Household</span><b>£7.45</b></p>
+          <ul>
+            <li id="s-paper"><span>Paper goods</span><span>£5.50</span></li>
+            <li id="s-clean"><span>Cleaning supplies</span><span>£1.95</span></li>
+          </ul>
+          <p class="tree__total"><span class="mono">Total</span><b>£26.93</b></p>
         </div>
       </div>
     </div>
@@ -521,15 +585,50 @@ h3 { font-weight: 500; font-size: 18px; line-height: 1.35; }
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // the scan film: one button pauses it
-  const film = $('#film'), tog = $('#film-toggle'), label = tog.querySelector('span');
-  const setPlay = on => {
-    tog.setAttribute('aria-pressed', on ? 'true' : 'false');
-    label.textContent = on ? 'Pause the scan' : 'Play the scan';
-    on ? film.play().catch(() => {}) : film.pause();
-  };
-  if (reduce) { film.removeAttribute('autoplay'); setPlay(false); }
-  tog.addEventListener('click', () => setPlay(tog.getAttribute('aria-pressed') !== 'true'));
+  // hero: each line of the Tesco receipt is read in turn and lands in its subcategory
+  const flow = $('#flow');
+  if (!reduce) {
+    flow.classList.add('js');
+    const lines = $$('.paper li', flow), step = 380;
+    const run = () => {
+      flow.classList.add('is-running');
+      lines.forEach((li, i) => {
+        const to = document.getElementById(li.dataset.sub);
+        setTimeout(() => { li.classList.add('is-hit'); to.classList.add('is-in', 'is-new'); }, i * step);
+        setTimeout(() => { li.classList.remove('is-hit'); to.classList.remove('is-new'); }, i * step + 520);
+      });
+      setTimeout(() => flow.classList.remove('is-running'), lines.length * step + 500);
+    };
+    new IntersectionObserver((es, o) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      o.disconnect(); setTimeout(run, 700);
+    }), { threshold: .3 }).observe($('.paper', flow));
+  }
+
+  // winter: light snow falling over the page
+  const cv = $('#snow');
+  if (!reduce && document.documentElement.hasAttribute('data-winter')) {
+    const ctx = cv.getContext('2d');
+    let w, h, flakes = [];
+    const size = () => {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      const n = Math.min(110, Math.round(w / 13));
+      while (flakes.length < n) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: .8 + Math.random() * 1.8, v: .25 + Math.random() * .6, p: Math.random() * 6.28, o: .3 + Math.random() * .5 });
+      flakes.length = n;
+    };
+    size(); addEventListener('resize', size);
+    const tick = t => {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.v * (f.r * .6); f.x += Math.sin(t / 1600 + f.p) * .35;
+        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+        ctx.globalAlpha = f.o; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = '#fff'; ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
 
   // how it works: the step in the middle of the screen picks the phone's screen
   const shots = $$('.screens > img');
