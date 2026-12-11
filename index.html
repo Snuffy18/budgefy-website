@@ -3,11 +3,156 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Budgefy - Understand Every Purchase</title>
+
+    <title>Budgefy – AI Expense Tracker & Receipt Scanner | iOS & Android</title>
     <meta
       name="description"
-      content="Budgefy is an AI-powered expense tracker that scans receipts and categorizes each item automatically."
+      content="Budgefy is an AI-powered expense tracker that scans receipts, categorizes every item automatically, and helps you build better spending habits. Free to download on iOS and Android."
     />
+    <meta name="keywords" content="expense tracker, receipt scanner, budget app, AI finance app, personal finance, spending tracker, budget planner, iOS Android" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#445dff" />
+    <link rel="canonical" href="https://budgefy.co.uk/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://budgefy.co.uk/" />
+    <meta property="og:site_name" content="Budgefy" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content="Budgefy – AI Expense Tracker & Receipt Scanner" />
+    <meta property="og:description" content="Snap a receipt and Budgefy reads every line, categorizes each item, and keeps your budget accurate automatically. Free on iOS and Android." />
+    <meta property="og:image" content="https://budgefy.co.uk/assets/app-icon-v2.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Budgefy – AI Expense Tracker & Receipt Scanner" />
+    <meta name="twitter:description" content="Snap a receipt and Budgefy reads every line, categorizes each item, and keeps your budget accurate automatically." />
+    <meta name="twitter:image" content="https://budgefy.co.uk/assets/app-icon-v2.png" />
+
+    <!-- Apple / PWA -->
+    <link rel="apple-touch-icon" href="assets/app-icon-v2.png" />
+    <meta name="apple-mobile-web-app-title" content="Budgefy" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Budgefy",
+          "url": "https://budgefy.co.uk"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Budgefy",
+          "description": "AI-powered expense tracker that scans receipts and categorizes each item automatically, so your budget is always accurate.",
+          "url": "https://budgefy.co.uk",
+          "applicationCategory": "FinanceApplication",
+          "operatingSystem": "iOS, Android",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "GBP"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Budgefy",
+            "url": "https://budgefy.co.uk"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Budgefy?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Budgefy is an AI-powered expense tracker that helps you understand where your money goes. Snap a receipt and Budgefy reads every line item, categorizes each product automatically, and keeps your budget accurate without spreadsheet work."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does the receipt scanner work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Open Budgefy, take a photo of your receipt, and our OCR reads product names, quantities, taxes, and totals. AI then analyzes each line item separately and assigns the most relevant spending category, so mixed receipts like groceries plus household items are split correctly."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "When will Budgefy be available to download?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Budgefy is launching soon on iOS and Android. The app is not on the App Store or Google Play yet — check back on this page or contact us at contact@budgefy.app if you would like early access updates."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will Budgefy be free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, you can get started for free. Budgefy is designed to be affordable long term, with premium features available at roughly the price of a coffee per month once you are ready to upgrade."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What platforms will Budgefy support?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Budgefy is being built for iPhone and Android. Both apps share the same core features: receipt scanning, AI categorization, budget limits, and spending insights."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does AI categorization work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Instead of logging only a receipt total, Budgefy categorizes each item individually. The AI maps products to categories like groceries, dining, transport, or health, and learns from your manual corrections over time."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I track expenses without scanning receipts?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You can add expenses manually in seconds by entering an amount and picking a category. You can also type a note or speak naturally, and Budgefy supports automations to reduce everyday friction."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my financial data secure?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We take privacy seriously. Your data is handled according to our Privacy Policy, and we design Budgefy so you stay in control of what you track and share. Read the full policy at budgefy.co.uk/terms.html."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is Budgefy different from other expense trackers?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Most apps log a single total per receipt. Budgefy goes deeper with per-item categorization, smart split detection on mixed receipts, budget guardrails by category, and an AI assistant you can ask about your spending patterns."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Who is Budgefy for?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Budgefy is for anyone who wants clearer spending habits without admin overhead — busy professionals, students, couples managing a household budget, and anyone tired of inaccurate category totals from traditional receipt apps."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,12 +173,17 @@
           <img src="assets/app-icon-v2.png" alt="Budgefy app icon" class="logo-icon" />
           <span>Budgefy</span>
         </a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
         <nav class="site-nav">
           <div class="nav-links">
             <a href="#how">How it Works</a>
             <a href="#features">Features</a>
             <a href="#reviews">Reviews</a>
             <a href="#about">About</a>
+            <a href="#faq">FAQ</a>
+            <a href="blog/">Blog</a>
             <a href="#" class="nav-lang">EN <span aria-hidden="true">⌄</span></a>
           </div>
           <a href="#download" class="nav-download">Download</a>
@@ -46,8 +196,9 @@
         <div class="container hero-grid">
           <div class="hero-copy">
             <h1>
-              See your <br> spending clearly.
-              <span class="accent">Effortlessly.</span>
+              AI expense tracker<br>
+              &amp; receipt scanner.
+              <span class="accent">See spending clearly.</span>
             </h1>
             <p class="lead">
               Snap a receipt and Budgefy automatically reads every line, detects
@@ -177,7 +328,7 @@
           </div>
           <div class="limits-visual">
             <img
-              src="assets/iphone in a hand3.png"
+              src="assets/iphone-in-a-hand3.png"
               alt="Budgefy budget overview app screen"
               class="limits-image"
             />
@@ -827,10 +978,172 @@
         </div>
       </section>
 
+      <section class="section muted" id="blog">
+        <div class="container">
+          <p class="eyebrow center">From the blog</p>
+          <div class="blog-home-teaser">
+            <div class="blog-home-copy">
+              <h2>Practical money guides for UK life</h2>
+              <p>
+                Tips on budgeting, tracking spending, and building better habits — without the
+                jargon.
+              </p>
+              <a class="blog-home-link" href="blog/">View all posts →</a>
+            </div>
+            <article class="blog-card">
+              <div class="blog-card-meta">
+                <span>Savings</span>
+                <span>22 Jun 2026</span>
+              </div>
+              <h2>
+                <a href="blog/how-to-save-for-a-holiday-on-a-tight-budget.html">
+                  How to save for a holiday on a tight budget
+                </a>
+              </h2>
+              <p>
+                Set a realistic trip fund and build a holiday savings habit — without giving up
+                everything you enjoy.
+              </p>
+              <a class="blog-card-link" href="blog/how-to-save-for-a-holiday-on-a-tight-budget.html">
+                Read the guide →
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="section" id="about">
         <div class="container">
           <p class="eyebrow center">About</p>
           <h2 class="section-title center">Built to make budgeting effortless</h2>
+          <p class="about-subtitle center">
+            Budgefy is an AI expense tracker and receipt scanner for people who want accurate
+            budgets without the admin.
+          </p>
+          <div class="about-prose reveal-on-scroll">
+            <p>
+              Most expense apps still make you do the hard work. You scan a receipt and end up
+              with one lump sum in &ldquo;Shopping&rdquo; &mdash; even when the receipt mixed
+              groceries, household supplies, and personal care. Budgefy was built to fix that.
+            </p>
+            <p>
+              Using OCR and AI, Budgefy reads every line on your receipt, categorizes each item
+              individually, and updates your budget automatically. Snap a photo and within seconds
+              your spending is organized by category &mdash; no spreadsheet formulas, no manual
+              sorting.
+            </p>
+            <p>
+              Whether you are a student on a tight budget, a couple managing household expenses, or
+              a busy professional who wants clarity without overhead, Budgefy stays out of your way.
+              Log expenses manually in seconds, set limits per category, ask questions about your
+              spending, and build a tracking habit because it is actually easy.
+            </p>
+            <p>
+              We are a UK-based team building Budgefy for iPhone and Android. The app is
+              launching soon &mdash; email
+              <a href="mailto:contact@budgefy.app">contact@budgefy.app</a> for early access
+              updates, or read the <a href="#faq">FAQ</a> below.
+            </p>
+          </div>
+          <ul class="about-points reveal-on-scroll">
+            <li>Per-item receipt scanning, not just totals</li>
+            <li>AI categorization that learns from your edits</li>
+            <li>Clean design focused on daily use, not feature bloat</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section muted" id="faq">
+        <div class="container">
+          <p class="eyebrow center">FAQ</p>
+          <h2 class="section-title center">Frequently asked questions</h2>
+          <p class="faq-subtitle center">
+            Everything you need to know about Budgefy before launch.
+          </p>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>What is Budgefy?</summary>
+              <p>
+                Budgefy is an AI-powered expense tracker that helps you understand where your
+                money goes. Snap a receipt and Budgefy reads every line item, categorizes each
+                product automatically, and keeps your budget accurate without spreadsheet work.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How does the receipt scanner work?</summary>
+              <p>
+                Open Budgefy, take a photo of your receipt, and our OCR reads product names,
+                quantities, taxes, and totals. AI then analyzes each line item separately and
+                assigns the most relevant spending category, so mixed receipts like groceries
+                plus household items are split correctly.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>When will Budgefy be available to download?</summary>
+              <p>
+                Budgefy is launching soon on iOS and Android. The app is not on the App Store or
+                Google Play yet — check back on this page or email
+                <a href="mailto:contact@budgefy.app">contact@budgefy.app</a> if you would like
+                early access updates.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Will Budgefy be free?</summary>
+              <p>
+                Yes, you can get started for free. Budgefy is designed to be affordable long
+                term, with premium features available at roughly the price of a coffee per month
+                once you are ready to upgrade.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>What platforms will Budgefy support?</summary>
+              <p>
+                Budgefy is being built for iPhone and Android. Both apps share the same core
+                features: receipt scanning, AI categorization, budget limits, and spending
+                insights.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How does AI categorization work?</summary>
+              <p>
+                Instead of logging only a receipt total, Budgefy categorizes each item
+                individually. The AI maps products to categories like groceries, dining,
+                transport, or health, and learns from your manual corrections over time.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I track expenses without scanning receipts?</summary>
+              <p>
+                Yes. You can add expenses manually in seconds by entering an amount and picking a
+                category. You can also type a note or speak naturally, and Budgefy supports
+                automations to reduce everyday friction.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Is my financial data secure?</summary>
+              <p>
+                We take privacy seriously. Your data is handled according to our
+                <a href="terms.html#privacy-policy">Privacy Policy</a>,
+                and we design Budgefy so you stay in control of what you track and share.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How is Budgefy different from other expense trackers?</summary>
+              <p>
+                Most apps log a single total per receipt. Budgefy goes deeper with per-item
+                categorization, smart split detection on mixed receipts, budget guardrails by
+                category, and an AI assistant you can ask about your spending patterns.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Who is Budgefy for?</summary>
+              <p>
+                Budgefy is for anyone who wants clearer spending habits without admin overhead —
+                busy professionals, students, couples managing a household budget, and anyone
+                tired of inaccurate category totals from traditional receipt apps.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -866,16 +1179,17 @@
         </div>
         <div class="footer-col">
           <h4>Legal</h4>
-          <a href="https://get-budgefy.app/terms.html#privacy-policy">Privacy Policy</a>
-          <a href="https://get-budgefy.app/terms.html#terms-of-service">Terms of Service</a>
-          <a href="https://get-budgefy.app/terms.html#impressum">Impressum</a>
-          <a href="https://get-budgefy.app/terms.html#cookies">Cookie Policy</a>
-          <a href="https://get-budgefy.app/terms.html#cookies">Cookie Settings</a>
-          <a href="https://get-budgefy.app/terms.html#privacy-policy">Do Not Sell/Share My Info</a>
+          <a href="terms.html#privacy-policy">Privacy Policy</a>
+          <a href="terms.html#terms-of-service">Terms of Service</a>
+          <a href="terms.html#impressum">Impressum</a>
+          <a href="terms.html#cookies">Cookie Policy</a>
+          <a href="terms.html#cookies">Cookie Settings</a>
+          <a href="terms.html#do-not-sell">Do Not Sell/Share My Info</a>
         </div>
         <div class="footer-col">
           <h4>Contact</h4>
-          <a href="#">FAQ</a>
+          <a href="#faq">FAQ</a>
+          <a href="blog/">Blog</a>
           <a href="mailto:contact@budgefy.app">contact@budgefy.app</a>
           <a href="#">Twitter/X</a>
           <a href="#">Instagram</a>
@@ -891,9 +1205,9 @@
       <div class="container footer-bottom">
         <p>© 2026 Budgefy. All rights reserved.</p>
         <div class="footer-links">
-          <a href="#">Privacy</a>
-          <a href="#">Terms</a>
-          <a href="#">Contact</a>
+          <a href="terms.html#privacy-policy">Privacy</a>
+          <a href="terms.html#terms-of-service">Terms</a>
+          <a href="mailto:contact@budgefy.app">Contact</a>
         </div>
       </div>
     </footer>
@@ -913,6 +1227,9 @@
           ".steps-grid .step-card",
           ".feature-grid .feature-card",
           ".reviews-grid .review-card",
+          ".about-prose",
+          ".about-points",
+          ".faq-list .faq-item",
           ".cta-wrap"
         ].join(",");
 
@@ -1129,6 +1446,22 @@
               setTimeout(runCycle, 450);
             }
           }
+        }
+
+        const navToggle = document.querySelector('.nav-toggle');
+        const siteNav = document.querySelector('.site-nav');
+        if (navToggle && siteNav) {
+          navToggle.addEventListener('click', () => {
+            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', String(!expanded));
+            siteNav.classList.toggle('is-open', !expanded);
+          });
+          siteNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+              navToggle.setAttribute('aria-expanded', 'false');
+              siteNav.classList.remove('is-open');
+            });
+          });
         }
 
       })();
