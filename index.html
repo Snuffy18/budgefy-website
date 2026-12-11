@@ -1,1470 +1,420 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Budgefy – AI Expense Tracker & Receipt Scanner | iOS & Android</title>
-    <meta
-      name="description"
-      content="Budgefy is an AI-powered expense tracker that scans receipts, categorizes every item automatically, and helps you build better spending habits. Free to download on iOS and Android."
-    />
-    <meta name="keywords" content="expense tracker, receipt scanner, budget app, AI finance app, personal finance, spending tracker, budget planner, iOS Android" />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#445dff" />
-    <link rel="canonical" href="https://budgefy.co.uk/" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://budgefy.co.uk/" />
-    <meta property="og:site_name" content="Budgefy" />
-    <meta property="og:locale" content="en_GB" />
-    <meta property="og:title" content="Budgefy – AI Expense Tracker & Receipt Scanner" />
-    <meta property="og:description" content="Snap a receipt and Budgefy reads every line, categorizes each item, and keeps your budget accurate automatically. Free on iOS and Android." />
-    <meta property="og:image" content="https://budgefy.co.uk/assets/app-icon-v2.png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Budgefy – AI Expense Tracker & Receipt Scanner" />
-    <meta name="twitter:description" content="Snap a receipt and Budgefy reads every line, categorizes each item, and keeps your budget accurate automatically." />
-    <meta name="twitter:image" content="https://budgefy.co.uk/assets/app-icon-v2.png" />
-
-    <!-- Apple / PWA -->
-    <link rel="apple-touch-icon" href="assets/app-icon-v2.png" />
-    <meta name="apple-mobile-web-app-title" content="Budgefy" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-
-    <!-- Structured data -->
-    <script type="application/ld+json">
+<!doctype html>
+<html lang="en-GB" data-type="software" data-radius="round" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Budgefy: AI receipt scanner and expense tracker for iPhone</title>
+<meta name="description" content="Snap a receipt and Budgefy reads every item, sorts each one into its own category and keeps your monthly budget current. Free on the App Store.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://budgefy.co.uk/">
+<!-- Safari on iPhone shows Apple's own install bar for the app at the top of the page -->
+<meta name="apple-itunes-app" content="app-id=6766124317">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://budgefy.co.uk/">
+<meta property="og:site_name" content="Budgefy">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Budgefy: AI receipt scanner and expense tracker for iPhone">
+<meta property="og:description" content="Take a photo of a receipt. Budgefy puts every item in its own category and updates your budget.">
+<meta property="og:image" content="https://budgefy.co.uk/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://budgefy.co.uk/share.jpg">
+<link rel="icon" type="image/png" href="assets/web/icon-128.png">
+<link rel="apple-touch-icon" href="assets/app-icon-v2.png">
+<meta name="theme-color" content="#f6f6f3">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "name": "Budgefy", "url": "https://budgefy.co.uk/" },
     {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "name": "Budgefy",
-          "url": "https://budgefy.co.uk"
-        },
-        {
-          "@type": "SoftwareApplication",
-          "name": "Budgefy",
-          "description": "AI-powered expense tracker that scans receipts and categorizes each item automatically, so your budget is always accurate.",
-          "url": "https://budgefy.co.uk",
-          "applicationCategory": "FinanceApplication",
-          "operatingSystem": "iOS, Android",
-          "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "GBP"
-          },
-          "publisher": {
-            "@type": "Organization",
-            "name": "Budgefy",
-            "url": "https://budgefy.co.uk"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What is Budgefy?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Budgefy is an AI-powered expense tracker that helps you understand where your money goes. Snap a receipt and Budgefy reads every line item, categorizes each product automatically, and keeps your budget accurate without spreadsheet work."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How does the receipt scanner work?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Open Budgefy, take a photo of your receipt, and our OCR reads product names, quantities, taxes, and totals. AI then analyzes each line item separately and assigns the most relevant spending category, so mixed receipts like groceries plus household items are split correctly."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "When will Budgefy be available to download?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Budgefy is launching soon on iOS and Android. The app is not on the App Store or Google Play yet — check back on this page or contact us at contact@budgefy.app if you would like early access updates."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Will Budgefy be free?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, you can get started for free. Budgefy is designed to be affordable long term, with premium features available at roughly the price of a coffee per month once you are ready to upgrade."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What platforms will Budgefy support?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Budgefy is being built for iPhone and Android. Both apps share the same core features: receipt scanning, AI categorization, budget limits, and spending insights."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How does AI categorization work?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Instead of logging only a receipt total, Budgefy categorizes each item individually. The AI maps products to categories like groceries, dining, transport, or health, and learns from your manual corrections over time."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Can I track expenses without scanning receipts?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. You can add expenses manually in seconds by entering an amount and picking a category. You can also type a note or speak naturally, and Budgefy supports automations to reduce everyday friction."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is my financial data secure?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "We take privacy seriously. Your data is handled according to our Privacy Policy, and we design Budgefy so you stay in control of what you track and share. Read the full policy at budgefy.co.uk/terms.html."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How is Budgefy different from other expense trackers?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Most apps log a single total per receipt. Budgefy goes deeper with per-item categorization, smart split detection on mixed receipts, budget guardrails by category, and an AI assistant you can ask about your spending patterns."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Who is Budgefy for?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Budgefy is for anyone who wants clearer spending habits without admin overhead — busy professionals, students, couples managing a household budget, and anyone tired of inaccurate category totals from traditional receipt apps."
-              }
-            }
-          ]
-        }
+      "@type": "MobileApplication",
+      "name": "Budgefy: Receipt AI",
+      "description": "AI receipt scanner and expense tracker for iPhone. Snap a receipt and Budgefy reads each item, sorts it into its own category and updates your budget.",
+      "url": "https://budgefy.co.uk/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "iOS 16.4 or later",
+      "installUrl": "https://apps.apple.com/app/id6766124317",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+      "publisher": { "@type": "Organization", "name": "Budgefy", "url": "https://budgefy.co.uk/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is Budgefy free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Budgefy is free to download and to scan receipts with. Premium features cost about the price of a coffee a month, and you can try them before you pay." } },
+        { "@type": "Question", "name": "Is there an Android app?", "acceptedAnswer": { "@type": "Answer", "text": "Not yet. Budgefy runs on iPhone with iOS 16.4 or later. Email contact@budgefy.app to hear when the Android app is out." } },
+        { "@type": "Question", "name": "What can Budgefy read?", "acceptedAnswer": { "@type": "Answer", "text": "Paper receipts you photograph in the app, and photos or PDF files you upload. It reads each item, its price and the total." } },
+        { "@type": "Question", "name": "What if Budgefy picks the wrong category?", "acceptedAnswer": { "@type": "Answer", "text": "Tap the item and choose another category, name or price. Budgefy learns from your corrections over time." } },
+        { "@type": "Question", "name": "What happens to my receipts and data?", "acceptedAnswer": { "@type": "Answer", "text": "Your data is handled as our Privacy Policy describes, and you decide what you track. The full policy is at budgefy.co.uk/terms.html." } }
       ]
     }
-    </script>
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f6f6f3; --p-surface: #ebebe6; --p-ink: #111113; --p-muted: #656566;
+  --p-accent: #fc8800; --p-accent-ink: #111111; --p-action: #fc8800; --p-action-ink: #111111;
+  --p-inv-bg: #111113; --p-inv-surface: #1e1e1f; --p-inv-ink: #f6f6f3; --p-inv-muted: #959595;
+  --p-inv-accent: #fc8800; --p-inv-accent-ink: #111111; --p-inv-action: #fc8800; --p-inv-action-ink: #111111;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<!-- page CSS: only inside visuals (the phone in the film frame, the screens in panels) and one --p-h per card group -->
+<style>
+  /* the focus ring in ink: the orange is too light on the off-white ground (3:1) */
+  :focus-visible { outline-color: var(--ink); }
+  .nav__logo img { height: 28px; width: 28px; border-radius: 7px; }
+  .nav .menu-card .panel { --p-h: 200px; }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="icon" type="image/png" href="assets/app-icon-v2.png" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container nav-wrap">
-        <a href="#" class="logo">
-          <img src="assets/app-icon-v2.png" alt="Budgefy app icon" class="logo-icon" />
-          <span>Budgefy</span>
-        </a>
-        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="site-nav">
-          <div class="nav-links">
-            <a href="#how">How it Works</a>
-            <a href="#features">Features</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#about">About</a>
-            <a href="#faq">FAQ</a>
-            <a href="blog/">Blog</a>
-            <a href="#" class="nav-lang">EN <span aria-hidden="true">⌄</span></a>
-          </div>
-          <a href="#download" class="nav-download">Download</a>
-        </nav>
-      </div>
-    </header>
+  /* the hero film: the real app recording in a phone, on the black frame's right */
+  .film-phone { position: absolute; z-index: 1; top: 32px; bottom: 32px; right: 9%; aspect-ratio: 1080 / 2336;
+                border-radius: 44px; border: 9px solid #2a2a2e; background: #000; overflow: hidden; }
+  .film-phone video, .film-phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .film-toggle { display: inline-flex; align-items: center; gap: var(--s-4); background: none; border: 0; padding: 0; color: #fff; font: inherit; cursor: pointer; }
+  .film-toggle .ly-play__disc svg { margin-left: 0; }
+  .film-toggle [data-icon-play] { margin-left: 3px; }
+  .film-toggle[aria-pressed="false"] [data-icon-play], .film-toggle[aria-pressed="true"] [data-icon-pause] { display: none; }
+  @media (max-width: 1023px) {
+    .film-phone { top: 24px; bottom: auto; height: 52%; right: auto; left: 50%; transform: translateX(-50%); border-width: 6px; border-radius: 30px; }
+  }
+  /* a phone: the portrait frame is the phone, the film fills it; it rests until a tap */
+  @media (max-width: 639px) { .film-phone { inset: 0; height: auto; width: auto; transform: none; border: 0; border-radius: 0; aspect-ratio: auto; } }
 
-    <main>
-      <section class="hero section">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <h1>
-              AI expense tracker<br>
-              &amp; receipt scanner.
-              <span class="accent">See spending clearly.</span>
-            </h1>
-            <p class="lead">
-              Snap a receipt and Budgefy automatically reads every line, detects
-              each product, and categorizes it instantly so your budget is always
-              accurate.
-            </p>
-            <div class="hero-cta">
-              <a href="#download" class="store-badge store-badge-ios" aria-label="Download on the App Store">
-                <img src="assets/ioslogo.svg" alt="Download on the App Store" />
-              </a>
-              <a href="#download" class="store-badge" aria-label="Get it on Google Play">
-                <img src="assets/googleplay.svg" alt="Get it on Google Play" />
-              </a>
-            </div>
-            <p class="tiny-note">
-              Available on iOS and Android. Free to start.
-            </p>
-          </div>
-          <div class="hero-card">
-            <div class="hero-device">
-              <img
-                src="assets/iphone_blank.png"
-                alt="Budgefy app screen shown in hand"
-                class="hero-screen"
-              />
-              <video class="hero-video" autoplay muted loop playsinline preload="auto">
-                <source src="assets/demovideo.mp4" type="video/mp4" />
-              </video>
-            </div>
-          </div>
-        </div>
-      </section>
+  /* pinned chapters: phone screens stand whole on the app's black */
+  #how .mo-pc__visual { background: #0b0b0c; }
+  #how .mo-pc__visual > img { object-fit: contain; padding: 24px 0; }
 
-      <section class="section flow-strip-section">
-        <div class="container flow-strip-grid">
-          <article class="flow-item">
-            <div class="flow-visual flow-visual-entry">
-              <span class="entry-pill">
-                <span class="entry-icon">🍔</span>
-                <span class="entry-label">Food</span>
-                <strong>$28.50</strong>
-              </span>
-            </div>
-            <h3>Enter effortlessly</h3>
-            <p>Type a note, speak naturally, or let automations do it for you.</p>
-          </article>
+  /* the statement set large: the liquid type moves it under the pointer */
+  .statement { font: var(--display-weight) clamp(44px, 6vw, 88px)/1.0 var(--font-display); letter-spacing: var(--display-tracking-xl); max-width: 11ch; margin: 0; }
+  .statement-line { margin-top: var(--s-7); max-width: 46ch; font-size: var(--t-lead); line-height: 1.5; }
+  /* the receipt as the app lists it: its black, white type, its green and pink category tags */
+  .receipt { background: #0b0b0c; color: #f4f4f2; border-radius: var(--r-lg); padding: var(--s-6); font-size: 15px; }
+  .receipt__head { display: flex; justify-content: space-between; align-items: start; gap: var(--s-4); padding-bottom: var(--s-5); border-bottom: 1px solid #2a2a2e; font-size: 20px; }
+  .receipt__head small { display: block; margin-top: 4px; font-size: 14px; color: #a3a3a6; font-weight: 400; }
+  .receipt__rows { list-style: none; margin: 0; padding: 0; }
+  .receipt__rows li { display: flex; justify-content: space-between; align-items: start; gap: var(--s-4); padding: 14px 0; border-bottom: 1px solid #222225; }
+  .receipt__rows li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .receipt__rows li > span { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .receipt__rows li > span::after { content: ""; flex-basis: 100%; order: 0; }
+  .receipt__rows b { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .tag { order: 1; font-style: normal; font-size: 13px; line-height: 1; padding: 5px 9px; border-radius: 999px; background: #34c759; color: #0b0b0c; font-weight: 500; }
+  .tag--sub { background: #ff9ecb; }
+  @media (max-width: 1023px) { .receipt { margin-top: var(--s-7); } }
+  @media (max-width: 639px) { .receipt { padding: var(--s-5); } .receipt__rows li { padding: 10px 0; } }
 
-          <article class="flow-item">
-            <div class="flow-visual flow-visual-habit">
-              <div class="habit-grid" aria-hidden="true">
-                <span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span>
-                <span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span>
-                <span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span>
-              </div>
-            </div>
-            <h3>Build the habit</h3>
-            <p>When tracking takes seconds, consistency becomes natural.</p>
-          </article>
+  /* the App Store listing card beside the questions: the real icon, rating and requirements */
+  .store-card { display: flex; gap: var(--s-5); align-items: center; margin-top: var(--s-7); padding: var(--s-5); border-radius: var(--r-lg); background: var(--p-inv-bg); color: var(--p-inv-ink); max-width: 420px; text-decoration: none; }
+  .store-card img { width: 72px; height: 72px; border-radius: 16px; flex: none; }
+  .store-card b { display: block; font-weight: 500; font-size: 18px; }
+  .store-card span { display: block; font-size: 14px; color: #d2d2d0; margin-top: 4px; }
+  .store-card .stars { color: var(--p-accent); letter-spacing: 1px; }
 
-          <article class="flow-item">
-            <div class="flow-visual flow-visual-picture">
-              <div class="price-stack" aria-hidden="true">
-                <span><b>🥑</b><em>79.95</em></span>
-                <span><b>🍔</b><em>67.00</em></span>
-                <span><b>🚗</b><em>60.50</em></span>
-                <span><b>💎</b><em>15.00</em></span>
-              </div>
-            </div>
-            <h3>See the full picture</h3>
-            <p>Ask better questions and get insights you'd miss in a spreadsheet.</p>
-          </article>
-        </div>
-      </section>
+  /* feature panels: the real screen rises from the panel's foot, cut by its bottom */
+  #features .panel { --p-h: 336px; }
+  #features .screen { display: block; width: 100%; border-radius: 22px; border: 6px solid #1c1c1f; background: #000; }
+  @media (max-width: 639px) { #features .panel { --p-h: 240px; } }
 
-      <section class="section ask-demo-section">
-        <div class="container ask-demo-shell">
-          <div class="ask-demo-ui">
-            <div class="ask-message-pill">
-              <span class="sent-message-text"></span>
-            </div>
-            <div class="ask-input-row">
-              <span class="ask-input-typewrap">
-                <span
-                  class="ask-input-text typing-source"
-                  data-typing="Do I spend more on coffee or food?|Where did most of my budget go this month?|How much did I spend on groceries last week?"
-                ></span>
-                <span class="typing-caret" aria-hidden="true"></span>
-              </span>
-              <button class="ask-send-btn" type="button" aria-label="Send message">
-                <span aria-hidden="true">➤</span>
-              </button>
-            </div>
-          </div>
-          <div class="ask-demo-copy">
-            <h2 class="ask-demo-title">
-              Ask your finances <span class="accent">anything</span>
-            </h2>
-            <p class="ask-demo-lead">
-              Get insights like never before. The app can analyze your finances on
-              demand to give you tailored insights and recommendations.
-            </p>
-            <ul class="ask-demo-points">
-              <li>Fast answers to any question</li>
-              <li>Pattern insights</li>
-              <li>Trend analysis</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+  /* the close: the QR code for a computer visitor beside the head row */
+  .section-head--split > .close-act { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--s-6); flex: none; max-width: none; }
+  @media (max-width: 1023px) { .section-head--split > .close-act { width: 100%; } .close-act > .btn { width: 100%; } }
+  .close-qr { display: flex; align-items: center; gap: var(--s-4); }
+  .close-qr img { width: 96px; height: 96px; border-radius: var(--r-sm); background: #fff; padding: 6px; }
+  .close-qr p { max-width: 18ch; text-align: right; }
+  @media (max-width: 1023px) { .close-qr { display: none; } }
+  /* the name: the kit's own size (system.css) fits the close and the links in one screen; the line box
+     is opened a little so the g and the y keep their tails */
+  .close__word { line-height: 1.02; overflow: visible; padding-bottom: .06em; }
 
-      <section class="section limits-section">
-        <div class="container limits-shell">
-          <div class="limits-copy">
-            <h2 class="limits-title">
-              Set limits.<br />
-              <span class="accent">Stay on track.</span>
-            </h2>
-            <p class="limits-lead">
-              Define spending limits for any category and watch your progress in
-              real time. Know exactly where you stand before you overspend.
-            </p>
-            <ul class="limits-points">
-              <li>Visual progress bars per category</li>
-              <li>Home Screen widgets for quick glances</li>
-              <li>See remaining budget when adding expenses</li>
-            </ul>
-          </div>
-          <div class="limits-visual">
-            <img
-              src="assets/iphone-in-a-hand3.png"
-              alt="Budgefy budget overview app screen"
-              class="limits-image"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section class="section addexpense-section">
-        <div class="container addexpense-intro reveal-on-scroll">
-          <h2 class="addexpense-intro-heading">
-            Log manual expenses<br />
-            <span class="accent">in seconds</span>
-          </h2>
-          <p class="addexpense-intro-lead">
-            Enter an amount, pick a category—that&apos;s it. Ideal for quick buys on the go.
-          </p>
-        </div>
-        <div class="container addexpense-panel">
-          <div class="addexpense-visual reveal-on-scroll">
-            <video class="addexpense-video" autoplay muted loop playsinline preload="metadata">
-              <source src="assets/addexpense.mp4" type="video/mp4" />
-            </video>
-            <div class="addexpense-marquee-stack" aria-hidden="true">
-            <div class="addexpense-marquee">
-              <div class="addexpense-marquee-track">
-                <div class="addexpense-marquee-set">
-                  <span class="addexpense-chip addexpense-chip--1">
-                    <span class="addexpense-chip-icon" data-icon="shopping-cart"></span>
-                    <span class="addexpense-chip-label">Groceries</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--2">
-                    <span class="addexpense-chip-icon" data-icon="utensils"></span>
-                    <span class="addexpense-chip-label">Dining out</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--3">
-                    <span class="addexpense-chip-icon" data-icon="coffee"></span>
-                    <span class="addexpense-chip-label">Coffee shops</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--4">
-                    <span class="addexpense-chip-icon" data-icon="car"></span>
-                    <span class="addexpense-chip-label">Transport</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--5">
-                    <span class="addexpense-chip-icon" data-icon="shopping-bag"></span>
-                    <span class="addexpense-chip-label">Shopping</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--6">
-                    <span class="addexpense-chip-icon" data-icon="receipt"></span>
-                    <span class="addexpense-chip-label">Bills &amp; utilities</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--7">
-                    <span class="addexpense-chip-icon" data-icon="clapperboard"></span>
-                    <span class="addexpense-chip-label">Entertainment</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--1">
-                    <span class="addexpense-chip-icon" data-icon="heart-pulse"></span>
-                    <span class="addexpense-chip-label">Health</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--2">
-                    <span class="addexpense-chip-icon" data-icon="gift"></span>
-                    <span class="addexpense-chip-label">Gifts &amp; donations</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--3">
-                    <span class="addexpense-chip-icon" data-icon="plane"></span>
-                    <span class="addexpense-chip-label">Travel</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--4">
-                    <span class="addexpense-chip-icon" data-icon="refresh-cw"></span>
-                    <span class="addexpense-chip-label">Subscriptions</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--5">
-                    <span class="addexpense-chip-icon" data-icon="dumbbell"></span>
-                    <span class="addexpense-chip-label">Fitness</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--6">
-                    <span class="addexpense-chip-icon" data-icon="house"></span>
-                    <span class="addexpense-chip-label">Home supplies</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--7">
-                    <span class="addexpense-chip-icon" data-icon="paw-print"></span>
-                    <span class="addexpense-chip-label">Pets</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--1">
-                    <span class="addexpense-chip-icon" data-icon="baby"></span>
-                    <span class="addexpense-chip-label">Kids</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--2">
-                    <span class="addexpense-chip-icon" data-icon="sparkles"></span>
-                    <span class="addexpense-chip-label">Personal care</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--3">
-                    <span class="addexpense-chip-icon" data-icon="shield"></span>
-                    <span class="addexpense-chip-label">Insurance</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--4">
-                    <span class="addexpense-chip-icon" data-icon="graduation-cap"></span>
-                    <span class="addexpense-chip-label">Education</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--5">
-                    <span class="addexpense-chip-icon" data-icon="heart-handshake"></span>
-                    <span class="addexpense-chip-label">Charity</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--6">
-                    <span class="addexpense-chip-icon" data-icon="piggy-bank"></span>
-                    <span class="addexpense-chip-label">Savings</span>
-                  </span>
-                </div>
-                <div class="addexpense-marquee-set">
-                  <span class="addexpense-chip addexpense-chip--1">
-                    <span class="addexpense-chip-icon" data-icon="shopping-cart"></span>
-                    <span class="addexpense-chip-label">Groceries</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--2">
-                    <span class="addexpense-chip-icon" data-icon="utensils"></span>
-                    <span class="addexpense-chip-label">Dining out</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--3">
-                    <span class="addexpense-chip-icon" data-icon="coffee"></span>
-                    <span class="addexpense-chip-label">Coffee shops</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--4">
-                    <span class="addexpense-chip-icon" data-icon="car"></span>
-                    <span class="addexpense-chip-label">Transport</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--5">
-                    <span class="addexpense-chip-icon" data-icon="shopping-bag"></span>
-                    <span class="addexpense-chip-label">Shopping</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--6">
-                    <span class="addexpense-chip-icon" data-icon="receipt"></span>
-                    <span class="addexpense-chip-label">Bills &amp; utilities</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--7">
-                    <span class="addexpense-chip-icon" data-icon="clapperboard"></span>
-                    <span class="addexpense-chip-label">Entertainment</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--1">
-                    <span class="addexpense-chip-icon" data-icon="heart-pulse"></span>
-                    <span class="addexpense-chip-label">Health</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--2">
-                    <span class="addexpense-chip-icon" data-icon="gift"></span>
-                    <span class="addexpense-chip-label">Gifts &amp; donations</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--3">
-                    <span class="addexpense-chip-icon" data-icon="plane"></span>
-                    <span class="addexpense-chip-label">Travel</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--4">
-                    <span class="addexpense-chip-icon" data-icon="refresh-cw"></span>
-                    <span class="addexpense-chip-label">Subscriptions</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--5">
-                    <span class="addexpense-chip-icon" data-icon="dumbbell"></span>
-                    <span class="addexpense-chip-label">Fitness</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--6">
-                    <span class="addexpense-chip-icon" data-icon="house"></span>
-                    <span class="addexpense-chip-label">Home supplies</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--7">
-                    <span class="addexpense-chip-icon" data-icon="paw-print"></span>
-                    <span class="addexpense-chip-label">Pets</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--1">
-                    <span class="addexpense-chip-icon" data-icon="baby"></span>
-                    <span class="addexpense-chip-label">Kids</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--2">
-                    <span class="addexpense-chip-icon" data-icon="sparkles"></span>
-                    <span class="addexpense-chip-label">Personal care</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--3">
-                    <span class="addexpense-chip-icon" data-icon="shield"></span>
-                    <span class="addexpense-chip-label">Insurance</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--4">
-                    <span class="addexpense-chip-icon" data-icon="graduation-cap"></span>
-                    <span class="addexpense-chip-label">Education</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--5">
-                    <span class="addexpense-chip-icon" data-icon="heart-handshake"></span>
-                    <span class="addexpense-chip-label">Charity</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip--6">
-                    <span class="addexpense-chip-icon" data-icon="piggy-bank"></span>
-                    <span class="addexpense-chip-label">Savings</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div class="addexpense-marquee">
-              <div class="addexpense-marquee-track addexpense-marquee-track--reverse">
-                <div class="addexpense-marquee-set">
-                  <span class="addexpense-chip addexpense-chip-alt--1">
-                    <span class="addexpense-chip-icon" data-icon="tv"></span>
-                    <span class="addexpense-chip-label">Streaming</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--2">
-                    <span class="addexpense-chip-icon" data-icon="fuel"></span>
-                    <span class="addexpense-chip-label">Gas &amp; fuel</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--3">
-                    <span class="addexpense-chip-icon" data-icon="circle-parking"></span>
-                    <span class="addexpense-chip-label">Parking</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--4">
-                    <span class="addexpense-chip-icon" data-icon="pill"></span>
-                    <span class="addexpense-chip-label">Pharmacy</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--5">
-                    <span class="addexpense-chip-icon" data-icon="book-open"></span>
-                    <span class="addexpense-chip-label">Books &amp; magazines</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--6">
-                    <span class="addexpense-chip-icon" data-icon="smartphone"></span>
-                    <span class="addexpense-chip-label">Electronics</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--7">
-                    <span class="addexpense-chip-icon" data-icon="scissors"></span>
-                    <span class="addexpense-chip-label">Salon &amp; beauty</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--1">
-                    <span class="addexpense-chip-icon" data-icon="music"></span>
-                    <span class="addexpense-chip-label">Music</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--2">
-                    <span class="addexpense-chip-icon" data-icon="wine"></span>
-                    <span class="addexpense-chip-label">Drinks &amp; bars</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--3">
-                    <span class="addexpense-chip-icon" data-icon="pizza"></span>
-                    <span class="addexpense-chip-label">Pizza &amp; takeout</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--4">
-                    <span class="addexpense-chip-icon" data-icon="building-2"></span>
-                    <span class="addexpense-chip-label">Rent</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--5">
-                    <span class="addexpense-chip-icon" data-icon="briefcase"></span>
-                    <span class="addexpense-chip-label">Work expenses</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--6">
-                    <span class="addexpense-chip-icon" data-icon="wrench"></span>
-                    <span class="addexpense-chip-label">Repairs &amp; DIY</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--7">
-                    <span class="addexpense-chip-icon" data-icon="sprout"></span>
-                    <span class="addexpense-chip-label">Garden</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--1">
-                    <span class="addexpense-chip-icon" data-icon="bed-double"></span>
-                    <span class="addexpense-chip-label">Hotels</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--2">
-                    <span class="addexpense-chip-icon" data-icon="trophy"></span>
-                    <span class="addexpense-chip-label">Sports</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--3">
-                    <span class="addexpense-chip-icon" data-icon="banknote"></span>
-                    <span class="addexpense-chip-label">Cash &amp; fees</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--4">
-                    <span class="addexpense-chip-icon" data-icon="cookie"></span>
-                    <span class="addexpense-chip-label">Snacks</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--5">
-                    <span class="addexpense-chip-icon" data-icon="train-front"></span>
-                    <span class="addexpense-chip-label">Commuter rail</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--6">
-                    <span class="addexpense-chip-icon" data-icon="car-front"></span>
-                    <span class="addexpense-chip-label">Taxi &amp; rides</span>
-                  </span>
-                </div>
-                <div class="addexpense-marquee-set">
-                  <span class="addexpense-chip addexpense-chip-alt--1">
-                    <span class="addexpense-chip-icon" data-icon="tv"></span>
-                    <span class="addexpense-chip-label">Streaming</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--2">
-                    <span class="addexpense-chip-icon" data-icon="fuel"></span>
-                    <span class="addexpense-chip-label">Gas &amp; fuel</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--3">
-                    <span class="addexpense-chip-icon" data-icon="circle-parking"></span>
-                    <span class="addexpense-chip-label">Parking</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--4">
-                    <span class="addexpense-chip-icon" data-icon="pill"></span>
-                    <span class="addexpense-chip-label">Pharmacy</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--5">
-                    <span class="addexpense-chip-icon" data-icon="book-open"></span>
-                    <span class="addexpense-chip-label">Books &amp; magazines</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--6">
-                    <span class="addexpense-chip-icon" data-icon="smartphone"></span>
-                    <span class="addexpense-chip-label">Electronics</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--7">
-                    <span class="addexpense-chip-icon" data-icon="scissors"></span>
-                    <span class="addexpense-chip-label">Salon &amp; beauty</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--1">
-                    <span class="addexpense-chip-icon" data-icon="music"></span>
-                    <span class="addexpense-chip-label">Music</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--2">
-                    <span class="addexpense-chip-icon" data-icon="wine"></span>
-                    <span class="addexpense-chip-label">Drinks &amp; bars</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--3">
-                    <span class="addexpense-chip-icon" data-icon="pizza"></span>
-                    <span class="addexpense-chip-label">Pizza &amp; takeout</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--4">
-                    <span class="addexpense-chip-icon" data-icon="building-2"></span>
-                    <span class="addexpense-chip-label">Rent</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--5">
-                    <span class="addexpense-chip-icon" data-icon="briefcase"></span>
-                    <span class="addexpense-chip-label">Work expenses</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--6">
-                    <span class="addexpense-chip-icon" data-icon="wrench"></span>
-                    <span class="addexpense-chip-label">Repairs &amp; DIY</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--7">
-                    <span class="addexpense-chip-icon" data-icon="sprout"></span>
-                    <span class="addexpense-chip-label">Garden</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--1">
-                    <span class="addexpense-chip-icon" data-icon="bed-double"></span>
-                    <span class="addexpense-chip-label">Hotels</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--2">
-                    <span class="addexpense-chip-icon" data-icon="trophy"></span>
-                    <span class="addexpense-chip-label">Sports</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--3">
-                    <span class="addexpense-chip-icon" data-icon="banknote"></span>
-                    <span class="addexpense-chip-label">Cash &amp; fees</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--4">
-                    <span class="addexpense-chip-icon" data-icon="cookie"></span>
-                    <span class="addexpense-chip-label">Snacks</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--5">
-                    <span class="addexpense-chip-icon" data-icon="train-front"></span>
-                    <span class="addexpense-chip-label">Commuter rail</span>
-                  </span>
-                  <span class="addexpense-chip addexpense-chip-alt--6">
-                    <span class="addexpense-chip-icon" data-icon="car-front"></span>
-                    <span class="addexpense-chip-label">Taxi &amp; rides</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-            </div>
-            <p class="addexpense-marquee-note">
-              Groceries, streaming, commute, rent, and many more categories to organize your spending.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section minimal-section">
-        <div class="container minimal-shell">
-          <div class="minimal-visual">
-            <div class="minimal-rotator" aria-live="polite">
-              <img
-                src="assets/screen-history.png"
-                alt="Budgefy history screen"
-                class="minimal-screen minimal-screen-left"
-              />
-              <img
-                src="assets/screen-overview.png"
-                alt="Budgefy overview screen"
-                class="minimal-screen minimal-screen-center"
-              />
-              <img
-                src="assets/screen-trend.png"
-                alt="Budgefy trend screen"
-                class="minimal-screen minimal-screen-right"
-              />
-            </div>
-          </div>
-          <div class="minimal-copy">
-            <h2 class="minimal-title">
-              Minimalist Design.<br />
-              <span class="accent">Great UX.</span>
-            </h2>
-            <p class="minimal-lead">
-              No bloat, no overwhelming dashboards, no feature creep. Just the
-              essentials you actually need, designed to be a joy to use every day.
-            </p>
-            <ul class="minimal-points">
-              <li>Clean, focused interface</li>
-              <li>No unnecessary complexity</li>
-              <li>Delightful daily experience</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section app-screens-section">
-        <div class="container">
-          <p class="eyebrow center">Product Preview</p>
-          <h2 class="section-title center">Screens that make budgeting simple</h2>
-          <div class="app-screens-grid">
-            <article class="app-screen-card">
-              <div class="app-screen-frame">
-                <img
-                  src="assets/app_pictures/subscription-calendar-april.png"
-                  alt="Budgefy subscription calendar april screen"
-                />
-              </div>
-              <h3>Subscription tracking</h3>
-            </article>
-            <article class="app-screen-card">
-              <div class="app-screen-frame">
-                <img
-                  src="assets/app_pictures/gifts-donations-summary.png"
-                  alt="Budgefy category spending summary screen"
-                />
-              </div>
-              <h3>Category breakdowns</h3>
-            </article>
-            <article class="app-screen-card">
-              <div class="app-screen-frame">
-                <img
-                  src="assets/app_pictures/assistant-upload-sheet.png"
-                  alt="Budgefy AI upload assistant screen"
-                />
-              </div>
-              <h3>AI-assisted uploads</h3>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section muted" id="how">
-        <div class="container">
-          <p class="eyebrow center">How It Works</p>
-          <h2 class="section-title center">Track spending in seconds</h2>
-          <div class="steps-grid">
-            <article class="step-card">
-              <div class="step-card-head">
-                <span class="step-icon" data-step-icon="scan-line" aria-hidden="true"></span>
-                <span class="step-no">01</span>
-              </div>
-              <h3>Scan your receipt</h3>
-              <p>
-                Open Budgefy and snap a photo. OCR detects product names,
-                quantities, taxes, and totals.
-              </p>
-            </article>
-            <article class="step-card">
-              <div class="step-card-head">
-                <span class="step-icon" data-step-icon="brain" aria-hidden="true"></span>
-                <span class="step-no">02</span>
-              </div>
-              <h3>AI reads each line item</h3>
-              <p>
-                Our model analyzes every item separately and maps it to the most
-                relevant category.
-              </p>
-            </article>
-            <article class="step-card">
-              <div class="step-card-head">
-                <span class="step-icon" data-step-icon="chart-line" aria-hidden="true"></span>
-                <span class="step-no">03</span>
-              </div>
-              <h3>Get clean insights</h3>
-              <p>
-                Your dashboard updates instantly, so you can spot spending
-                patterns and control your budget.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="features">
-        <div class="container">
-          <p class="eyebrow center">Features</p>
-          <h2 class="section-title center">Built for real-world shopping</h2>
-          <div class="feature-grid">
-            <article class="feature-card">
-              <h3 class="feature-title">
-                <span class="feature-icon" aria-hidden="true">
-                  <span class="feature-emoji">🏷️</span>
-                </span>
-                <span>Per-item categorization</span>
-              </h3>
-              <p>
-                Not just total-level logging. Budgefy categorizes each receipt
-                item so your reports are accurate.
-              </p>
-            </article>
-            <article class="feature-card">
-              <h3 class="feature-title">
-                <span class="feature-icon" aria-hidden="true">
-                  <span class="feature-emoji">🧩</span>
-                </span>
-                <span>Smart split detection</span>
-              </h3>
-              <p>
-                One receipt can include groceries, home supplies, and health
-                purchases. Budgefy separates them automatically.
-              </p>
-            </article>
-            <article class="feature-card">
-              <h3 class="feature-title">
-                <span class="feature-icon" aria-hidden="true">
-                  <span class="feature-emoji">✏️</span>
-                </span>
-                <span>Manual edits anytime</span>
-              </h3>
-              <p>
-                Adjust names, categories, or prices in one tap. Budgefy learns
-                from your corrections over time.
-              </p>
-            </article>
-            <article class="feature-card">
-              <h3 class="feature-title">
-                <span class="feature-icon" aria-hidden="true">
-                  <span class="feature-emoji">🏬</span>
-                </span>
-                <span>Recurring store intelligence</span>
-              </h3>
-              <p>
-                Frequent stores are recognized quickly so scans become faster and
-                more accurate.
-              </p>
-            </article>
-            <article class="feature-card">
-              <h3 class="feature-title">
-                <span class="feature-icon" aria-hidden="true">
-                  <span class="feature-emoji">🛡️</span>
-                </span>
-                <span>Budget guardrails</span>
-              </h3>
-              <p>
-                Set monthly limits by category and receive alerts before you go
-                over budget.
-              </p>
-            </article>
-            <article class="feature-card">
-              <h3 class="feature-title">
-                <span class="feature-icon" aria-hidden="true">
-                  <span class="feature-emoji">📊</span>
-                </span>
-                <span>Clear reporting</span>
-              </h3>
-              <p>
-                Understand spending by category, merchant, and item without
-                spreadsheet work.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section muted" id="reviews">
-        <div class="container">
-          <h2 class="section-title center reviews-title">What our users say</h2>
-          <p class="reviews-subtitle center">
-            Join thousands of people who have transformed their financial habits with Budgefy.
-          </p>
-          <div class="reviews-rating" aria-label="Average rating from user reviews">
-            <img
-              src="assets/laurel-branch.png"
-              alt=""
-              class="reviews-laurel reviews-laurel--left"
-              aria-hidden="true"
-            />
-            <div class="reviews-rating-main">
-              <strong>4.8</strong>
-              <span class="reviews-stars" aria-hidden="true">★★★★★</span>
-              <p>Average rating from over <b>8,500+ reviews</b> and counting</p>
-            </div>
-            <img
-              src="assets/laurel-branch.png"
-              alt=""
-              class="reviews-laurel reviews-laurel--right"
-              aria-hidden="true"
-            />
-          </div>
-          <div class="reviews-grid">
-            <article class="review-card">
-              <span class="review-stars" aria-hidden="true">★★★★★</span>
-              <h3>Finally found the perfect finance app!</h3>
-              <p>
-                "I've tried so many personal finance apps, but none of them quite fit my needs until
-                this one. It is clean, fast, and helps me stay organized with almost no effort."
-              </p>
-              <span>Wozlak7879</span>
-            </article>
-            <article class="review-card">
-              <span class="review-stars" aria-hidden="true">★★★★★</span>
-              <h3>Wonderful app!</h3>
-              <p>
-                "Love the app! It's easy to use and add expenses. I've tried different alternatives
-                and this one is by far the most reliable."
-              </p>
-              <span>adrianmarine</span>
-            </article>
-            <article class="review-card">
-              <span class="review-stars" aria-hidden="true">★★★★★</span>
-              <h3>The best finance app</h3>
-              <p>
-                "I've used many others but this one is super simple and easy to use. The AI makes it
-                more intuitive and smarter."
-              </p>
-              <span>Kevin Chavaria P.</span>
-            </article>
-            <article class="review-card">
-              <span class="review-stars" aria-hidden="true">★★★★★</span>
-              <h3>Perfect for a busy lifestyle</h3>
-              <p>
-                "Quick receipt scan, automatic categories, and clear weekly totals. This saved me so
-                much admin time."
-              </p>
-              <span>Emilia T.</span>
-            </article>
-            <article class="review-card">
-              <span class="review-stars" aria-hidden="true">★★★★★</span>
-              <h3>Happy I switched</h3>
-              <p>
-                "I wanted something simple but powerful. Budgefy nails that balance and keeps me
-                consistent every day."
-              </p>
-              <span>Dan M.</span>
-            </article>
-            <article class="review-card">
-              <span class="review-stars" aria-hidden="true">★★★★★</span>
-              <h3>Very intuitive and innovative</h3>
-              <p>
-                "I started using it and it's very simple. The UI is beautiful and insights are always
-                useful, even for quick check-ins."
-              </p>
-              <span>Sofia B.</span>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section muted" id="blog">
-        <div class="container">
-          <p class="eyebrow center">From the blog</p>
-          <div class="blog-home-teaser">
-            <div class="blog-home-copy">
-              <h2>Practical money guides for UK life</h2>
-              <p>
-                Tips on budgeting, tracking spending, and building better habits — without the
-                jargon.
-              </p>
-              <a class="blog-home-link" href="blog/">View all posts →</a>
-            </div>
-            <article class="blog-card">
-              <div class="blog-card-meta">
-                <span>Savings</span>
-                <span>22 Jun 2026</span>
-              </div>
-              <h2>
-                <a href="blog/how-to-save-for-a-holiday-on-a-tight-budget.html">
-                  How to save for a holiday on a tight budget
-                </a>
-              </h2>
-              <p>
-                Set a realistic trip fund and build a holiday savings habit — without giving up
-                everything you enjoy.
-              </p>
-              <a class="blog-card-link" href="blog/how-to-save-for-a-holiday-on-a-tight-budget.html">
-                Read the guide →
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="about">
-        <div class="container">
-          <p class="eyebrow center">About</p>
-          <h2 class="section-title center">Built to make budgeting effortless</h2>
-          <p class="about-subtitle center">
-            Budgefy is an AI expense tracker and receipt scanner for people who want accurate
-            budgets without the admin.
-          </p>
-          <div class="about-prose reveal-on-scroll">
-            <p>
-              Most expense apps still make you do the hard work. You scan a receipt and end up
-              with one lump sum in &ldquo;Shopping&rdquo; &mdash; even when the receipt mixed
-              groceries, household supplies, and personal care. Budgefy was built to fix that.
-            </p>
-            <p>
-              Using OCR and AI, Budgefy reads every line on your receipt, categorizes each item
-              individually, and updates your budget automatically. Snap a photo and within seconds
-              your spending is organized by category &mdash; no spreadsheet formulas, no manual
-              sorting.
-            </p>
-            <p>
-              Whether you are a student on a tight budget, a couple managing household expenses, or
-              a busy professional who wants clarity without overhead, Budgefy stays out of your way.
-              Log expenses manually in seconds, set limits per category, ask questions about your
-              spending, and build a tracking habit because it is actually easy.
-            </p>
-            <p>
-              We are a UK-based team building Budgefy for iPhone and Android. The app is
-              launching soon &mdash; email
-              <a href="mailto:contact@budgefy.app">contact@budgefy.app</a> for early access
-              updates, or read the <a href="#faq">FAQ</a> below.
-            </p>
-          </div>
-          <ul class="about-points reveal-on-scroll">
-            <li>Per-item receipt scanning, not just totals</li>
-            <li>AI categorization that learns from your edits</li>
-            <li>Clean design focused on daily use, not feature bloat</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section muted" id="faq">
-        <div class="container">
-          <p class="eyebrow center">FAQ</p>
-          <h2 class="section-title center">Frequently asked questions</h2>
-          <p class="faq-subtitle center">
-            Everything you need to know about Budgefy before launch.
-          </p>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>What is Budgefy?</summary>
-              <p>
-                Budgefy is an AI-powered expense tracker that helps you understand where your
-                money goes. Snap a receipt and Budgefy reads every line item, categorizes each
-                product automatically, and keeps your budget accurate without spreadsheet work.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>How does the receipt scanner work?</summary>
-              <p>
-                Open Budgefy, take a photo of your receipt, and our OCR reads product names,
-                quantities, taxes, and totals. AI then analyzes each line item separately and
-                assigns the most relevant spending category, so mixed receipts like groceries
-                plus household items are split correctly.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>When will Budgefy be available to download?</summary>
-              <p>
-                Budgefy is launching soon on iOS and Android. The app is not on the App Store or
-                Google Play yet — check back on this page or email
-                <a href="mailto:contact@budgefy.app">contact@budgefy.app</a> if you would like
-                early access updates.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>Will Budgefy be free?</summary>
-              <p>
-                Yes, you can get started for free. Budgefy is designed to be affordable long
-                term, with premium features available at roughly the price of a coffee per month
-                once you are ready to upgrade.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>What platforms will Budgefy support?</summary>
-              <p>
-                Budgefy is being built for iPhone and Android. Both apps share the same core
-                features: receipt scanning, AI categorization, budget limits, and spending
-                insights.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>How does AI categorization work?</summary>
-              <p>
-                Instead of logging only a receipt total, Budgefy categorizes each item
-                individually. The AI maps products to categories like groceries, dining,
-                transport, or health, and learns from your manual corrections over time.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>Can I track expenses without scanning receipts?</summary>
-              <p>
-                Yes. You can add expenses manually in seconds by entering an amount and picking a
-                category. You can also type a note or speak naturally, and Budgefy supports
-                automations to reduce everyday friction.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>Is my financial data secure?</summary>
-              <p>
-                We take privacy seriously. Your data is handled according to our
-                <a href="terms.html#privacy-policy">Privacy Policy</a>,
-                and we design Budgefy so you stay in control of what you track and share.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>How is Budgefy different from other expense trackers?</summary>
-              <p>
-                Most apps log a single total per receipt. Budgefy goes deeper with per-item
-                categorization, smart split detection on mixed receipts, budget guardrails by
-                category, and an AI assistant you can ask about your spending patterns.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>Who is Budgefy for?</summary>
-              <p>
-                Budgefy is for anyone who wants clearer spending habits without admin overhead —
-                busy professionals, students, couples managing a household budget, and anyone
-                tired of inaccurate category totals from traditional receipt apps.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="section cta" id="download">
-        <div class="container cta-wrap">
-          <h2>Start understanding your money today</h2>
-          <p>Try before you buy, then organize your finances for the price of a coffee per month.</p>
-          <div class="cta-store-buttons">
-            <a href="#" class="cta-store-badge" aria-label="Download on the App Store">
-              <span class="cta-store-badge-mark"></span>
-              <span class="cta-store-badge-copy">
-                <small>Download on the</small>
-                <strong>App Store</strong>
-              </span>
+  /* screens at the tablet and the phone (layout-v4.md section 2) */
+  @media (max-width: 1279px) { #features .panel { --p-h: 290px; } }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #items { --h: 2; }
+    #items .statement { font-size: 11vw; }
+    #items .receipt { font-size: 18px; padding: var(--s-7); }
+    #items .receipt__rows li { padding: 18px 0; }
+    #items .tag { font-size: 15px; padding: 7px 12px; }
+    main > #how[data-moment]:not(.is-live) { min-height: 200svh; }
+    #how:not(.is-live) .mo-pc__visual > img { aspect-ratio: 3 / 4; max-height: 46svh; }
+  }
+  @media (max-width: 639px) {
+    .hero--film h1 { font-size: 34px; }
+    #items, #faq { --hm: 2; }
+    main > #how[data-moment]:not(.is-live) { min-height: 200lvh; }
+    #features .panel { --p-h: 168px; }
+    #features .screen { transform: translateY(var(--shift-sm, 0%)); }
+  }
+</style>
+</head>
+<body>
+<!-- type: software (an iPhone app: AI receipt scanner and expense tracker)
+     deal: hero film (the real scan recording), nav nav-cards, close close-word, footer footer-columns,
+           rhythm surface-pairs (#features on the surface band), buttons arrow, mark: the client's app icon,
+           ground sand, palette from the client (app ink #111113, the app's budget-bar orange #fc8800), type host
+     effect: the hero film (muted, looping, with its pause button)
+     moments: pinned-chapters in #how (how a receipt becomes a budget, three steps),
+              liquid-type in #items (the statement headline ripples under the pointer)
+     voice: plain-direct; "you" for what the buyer gets, Budgefy as the subject of feature lines -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="assets/web/icon-128.png" alt="" width="28" height="28">Budgefy</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#features">Features <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#how">
+              <div class="panel"><img class="frame__img" src="assets/web/step-read.jpg" alt="A scanned Carrefour receipt split into seven items, each with a category" width="600" height="1298" loading="lazy"></div>
+              <span class="t-card">Receipt scanning</span>
+              <span class="t-small muted">Every item and price as its own row</span>
             </a>
-            <a href="#" class="cta-store-badge" aria-label="Get it on Google Play">
-              <span class="cta-store-badge-mark">▶</span>
-              <span class="cta-store-badge-copy">
-                <small>GET IT ON</small>
-                <strong>Google Play</strong>
-              </span>
+            <a class="menu-card span-4" href="#features">
+              <div class="panel"><img class="frame__img" src="assets/web/feature-limits.jpg" alt="The keypad for a 10 dollar takeout spend with the category limit bar above it" width="600" height="1304" loading="lazy"></div>
+              <span class="t-card">Category limits</span>
+              <span class="t-small muted">See what is left before you spend</span>
+            </a>
+            <a class="menu-card span-4" href="#features">
+              <div class="panel"><img class="frame__img" src="assets/web/feature-subscriptions.jpg" alt="A calendar of April with each subscription marked on its due day" width="600" height="1304" loading="lazy"></div>
+              <span class="t-card">Subscriptions</span>
+              <span class="t-small muted">Every bill on the day it is due</span>
             </a>
           </div>
         </div>
-      </section>
-    </main>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+      <div class="nav__item"><a class="nav__link" href="blog/">Guides</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://apps.apple.com/app/id6766124317">Download for iPhone</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div class="footer-col footer-brand">
-          <h3>Budgefy</h3>
-          <p>The expense tracker that gets out of your way.</p>
+<main id="top">
+  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__media hero__fill">
+        <div class="film-phone">
+          <video data-film-loop autoplay muted loop playsinline preload="auto" poster="assets/web/scan-poster.jpg" aria-label="Budgefy scanning a paper receipt and listing each item with its category">
+            <source src="assets/web/scan-film.mp4" type="video/mp4">
+          </video>
         </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <a href="terms.html#privacy-policy">Privacy Policy</a>
-          <a href="terms.html#terms-of-service">Terms of Service</a>
-          <a href="terms.html#impressum">Impressum</a>
-          <a href="terms.html#cookies">Cookie Policy</a>
-          <a href="terms.html#cookies">Cookie Settings</a>
-          <a href="terms.html#do-not-sell">Do Not Sell/Share My Info</a>
-        </div>
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <a href="#faq">FAQ</a>
-          <a href="blog/">Blog</a>
-          <a href="mailto:contact@budgefy.app">contact@budgefy.app</a>
-          <a href="#">Twitter/X</a>
-          <a href="#">Instagram</a>
-        </div>
-        <div class="footer-col footer-download">
-          <h4>Download</h4>
-          <div class="footer-download-icons">
-            <a href="#" aria-label="Download on App Store"></a>
-            <a href="#" aria-label="Get it on Google Play">▶</a>
+        <div class="hero__over">
+          <div>
+            <h1 id="hero-h">Receipt scanner and budget app for iPhone</h1>
+            <p class="hero__lead">Take a photo of a receipt. Budgefy reads each item and price, puts every item in its own category and updates your monthly budget. Free on the App Store, iOS 16.4 or later.</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="https://apps.apple.com/app/id6766124317">Download for iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+              <a class="btn btn--secondary" href="#how">See how it works</a>
+            </div>
           </div>
+          <button class="ly-play film-toggle" type="button" aria-pressed="true" data-film-toggle>
+            <span class="ly-play__disc">
+              <svg data-icon-pause viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3h3v12H5zM10 3h3v12h-3z" fill="currentColor"/></svg>
+              <svg data-icon-play viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg>
+            </span>
+            <span class="ly-play__label"><span data-film-label>Pause the scan</span><small>A real receipt, 12 seconds</small></span>
+          </button>
         </div>
       </div>
-      <div class="container footer-bottom">
-        <p>© 2026 Budgefy. All rights reserved.</p>
-        <div class="footer-links">
-          <a href="terms.html#privacy-policy">Privacy</a>
-          <a href="terms.html#terms-of-service">Terms</a>
-          <a href="mailto:contact@budgefy.app">Contact</a>
+    </div></div>
+  </section>
+
+  <section class="section" id="how" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="how-h">How a receipt becomes a budget</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Snap the receipt</h3>
+            <p>Point the camera at a paper receipt, or upload a photo or a PDF you already have.</p>
+            <figure class="mo-pc__visual"><img src="assets/web/step-snap.jpg" alt="The Budgefy camera framing a long supermarket receipt on a wooden table" width="600" height="1298" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Budgefy reads every line</h3>
+            <p>Each product comes off the receipt as its own row: a Carrefour receipt with seven items becomes seven rows, each with a category.</p>
+            <figure class="mo-pc__visual"><img src="assets/web/step-read.jpg" alt="An edited Carrefour receipt listing avocado, cereal, bananas and milk, each tagged with categories" width="600" height="1298" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Budgefy updates your monthly budget</h3>
+            <p>Every item counts toward its own category, so the month shows what is left for groceries, dining and the rest.</p>
+            <figure class="mo-pc__visual"><img src="assets/web/step-budget.jpg" alt="The monthly budget screen with a category ring and spent and remaining amounts for each category" width="600" height="1304" loading="lazy"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="items" aria-labelledby="items-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <h2 id="items-h" class="statement" data-moment="liquid-type">Budgefy gives every item a category</h2>
+        <p class="statement-line">Most budget apps file a supermarket receipt as one line called Shopping. From this Carrefour receipt Budgefy took seven items and filed them under five categories, from dairy to household goods.</p>
+      </div>
+      <!-- the receipt from the hero film, as the app lists it (Edit Receipt, 15 Mar 2026) -->
+      <div class="receipt span-6 start-7" role="img" aria-label="The Carrefour receipt in Budgefy: seven items, each with its category, totalling RON 50.57">
+        <div class="receipt__head"><span><b>Carrefour</b><small>15 Mar 2026 · 7 items</small></span><b>RON 50.57</b></div>
+        <ul class="receipt__rows">
+          <li><span>Avocado Hass 700g<i class="tag">Groceries</i><i class="tag tag--sub">Fruits &amp; vegetables</i></span><b>13.59</b></li>
+          <li><span>Cereale fructe 425g<i class="tag">Groceries</i><i class="tag tag--sub">Breakfast foods</i></span><b>19.49</b></li>
+          <li><span>Banane<i class="tag">Groceries</i><i class="tag tag--sub">Fruits &amp; vegetables</i></span><b>7.40</b></li>
+          <li><span>Lapte 1.5% 0.5L<i class="tag">Groceries</i><i class="tag tag--sub">Dairy</i></span><b>5.89</b></li>
+          <li><span>Nescafe 3in1 Mild<i class="tag">Groceries</i><i class="tag tag--sub">Coffee &amp; tea</i></span><b>2.00</b></li>
+          <li><span>Nescafe 3in1 Original<i class="tag">Groceries</i><i class="tag tag--sub">Coffee &amp; tea</i></span><b>2.00</b></li>
+          <li><span>Punga Bariera 31x41<i class="tag">Groceries</i><i class="tag tag--sub">Household consumables</i></span><b>0.20</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2 ground-surface" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">Everything after the scan. <span class="muted">Limits, subscriptions, edits and search in one app.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Budget limits for each category</h3>
+            <p>Add a cash spend on the keypad and the limit bar shows $322.48 spent and $177.52 left before you tap Ready.</p>
+            <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:280px;--ax:max(24px, 50% - 140px);--ay:40px;--ay-sm:24px">
+              <img class="screen" style="--shift-sm: -50%" src="assets/web/feature-limits.jpg" alt="The Budgefy keypad for a 10 dollar pizza with the takeout limit bar above it" width="600" height="1304" loading="lazy">
+            </div></div></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Subscriptions in your budget calendar</h3>
+            <p>A calendar marks each bill on the day it is due and adds up the month: $92.97 in April.</p>
+            <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:280px;--ax:max(24px, 50% - 140px);--ay:40px;--ay-sm:24px">
+              <img class="screen" style="--shift-sm: -20%" src="assets/web/feature-subscriptions.jpg" alt="The subscription calendar for April 2026 with a monthly total of 92.97 dollars" width="600" height="1304" loading="lazy">
+            </div></div></div>
+          </article>
         </div>
       </div>
-    </footer>
-    <script>
-      (() => {
-        const revealSelector = [
-          ".hero-copy",
-          ".hero-card",
-          ".flow-strip-grid .flow-item",
-          ".ask-demo-shell",
-          ".limits-shell",
-          ".minimal-shell",
-          ".addexpense-intro",
-          ".addexpense-visual",
-          ".app-screens-grid .app-screen-card",
-          ".section-title",
-          ".steps-grid .step-card",
-          ".feature-grid .feature-card",
-          ".reviews-grid .review-card",
-          ".about-prose",
-          ".about-points",
-          ".faq-list .faq-item",
-          ".cta-wrap"
-        ].join(",");
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Receipt items you can edit</h3>
+          <p>Rename an item, move it to another category or change its price. Budgefy learns from each correction.</p>
+          <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:280px;--ax:max(24px, 50% - 140px);--ay:40px;--ay-sm:24px">
+            <img class="screen" style="--shift-sm: -10%" src="assets/web/feature-edit.jpg" alt="The edit item screen for a 50 dollar cinema ticket in the events and tickets category" width="600" height="1304" loading="lazy">
+          </div></div></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Receipt search by item or shop</h3>
+          <p>Search every receipt you have scanned by item, shop or amount, month by month.</p>
+          <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:280px;--ax:max(24px, 50% - 140px);--ay:40px;--ay-sm:24px">
+            <img class="screen" style="--shift-sm: -8%" src="assets/web/feature-history.jpg" alt="The history screen with total spend for March and a search field for receipts, items and merchants" width="600" height="1298" loading="lazy">
+          </div></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        const revealItems = document.querySelectorAll(revealSelector);
-        revealItems.forEach((el) => el.classList.add("reveal-on-scroll"));
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 stack-4">
+        <h2 id="faq-h">Questions</h2>
+        <p>The ones people ask before they download. Something else on your mind?</p>
+        <p><a class="link" href="mailto:contact@budgefy.app">Email the team</a></p>
+        <div class="store-card">
+          <img src="assets/web/icon-128.png" alt="" width="72" height="72" loading="lazy">
+          <p><b>Budgefy: Receipt AI</b><span>Free · iPhone · iOS 16.4 or later</span><span><span class="stars" aria-hidden="true">★★★★★</span> 4.7 from 13 ratings in Romania</span></p>
+        </div>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Is Budgefy free?</h3><p>Yes. Budgefy is free to download and to scan receipts with. Premium features cost about the price of a coffee a month, and you can try them before you pay.</p></div>
+        <div class="faq__item"><h3>Is there an Android app?</h3><p>Not yet. Budgefy runs on iPhone with iOS 16.4 or later. <a class="link" href="mailto:contact@budgefy.app?subject=Android">Email us</a> to hear when the Android app is out.</p></div>
+        <div class="faq__item"><h3>What can Budgefy read?</h3><p>Paper receipts you photograph in the app, and photos or PDF files you upload. It reads each item, its price and the total.</p></div>
+        <div class="faq__item"><h3>What if Budgefy picks the wrong category?</h3><p>Tap the item and choose another category, name or price. Budgefy learns from your corrections over time.</p></div>
+        <div class="faq__item"><h3>What happens to my receipts and data?</h3><p>Your data is handled as our <a class="link" href="terms.html#privacy-policy">Privacy Policy</a> describes, and you decide what you track.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
 
-        if (!("IntersectionObserver" in window)) {
-          revealItems.forEach((el) => el.classList.add("is-visible"));
-          return;
-        }
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Get Budgefy on your iPhone</h2>
+          <p class="t-lead">Free to download and to scan receipts with.</p>
+        </div>
+        <div class="close-act">
+          <div class="close-qr">
+            <p class="t-small muted">On a computer? Point your iPhone camera at the code.</p>
+            <img src="assets/web/app-store-qr.svg" alt="QR code that opens Budgefy on the App Store" width="112" height="112" loading="lazy">
+          </div>
+          <a class="btn btn--primary" href="https://apps.apple.com/app/id6766124317">Download for iPhone<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+      </div>
+      <p class="close__word" aria-hidden="true">Budgefy</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <p class="footer__lede">Receipt scanning and budgets for iPhone.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>App</h3><ul><li><a href="#features">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Guides</h3><ul><li><a href="blog/">All guides</a></li><li><a href="blog/how-to-create-a-monthly-budget-uk.html">Monthly budget</a></li><li><a href="blog/50-30-20-rule-uk-salaries.html">50/30/20 rule</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="terms.html#privacy-policy">Privacy</a></li><li><a href="terms.html#terms-of-service">Terms</a></li><li><a href="terms.html#cookies">Cookies</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="mailto:contact@budgefy.app">Email us</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Budgefy</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
 
-        const observer = new IntersectionObserver(
-          (entries, currentObserver) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              entry.target.classList.add("is-visible");
-              currentObserver.unobserve(entry.target);
-            });
-          },
-          {
-            threshold: 0.12,
-            rootMargin: "0px 0px -8% 0px"
-          }
-        );
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="https://apps.apple.com/app/id6766124317">Download for iPhone</a>
+</nav>
 
-        revealItems.forEach((el) => observer.observe(el));
-
-        const askInput = document.querySelector(".typing-source[data-typing]");
-        const askMessagePill = document.querySelector(".ask-message-pill");
-        const sentMessageText = document.querySelector(".sent-message-text");
-        const sendButton = document.querySelector(".ask-send-btn");
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const minimalScreens = document.querySelectorAll(".minimal-rotator .minimal-screen");
-
-        const entryPill = document.querySelector(".entry-pill");
-        const entryIcon = document.querySelector(".entry-icon");
-        const entryLabel = document.querySelector(".entry-label");
-        const entryAmount = document.querySelector(".entry-pill strong");
-        const habitCells = document.querySelectorAll(".habit-grid span");
-        const priceCards = document.querySelectorAll(".price-stack span");
-
-        if (entryPill && entryIcon && entryLabel && entryAmount) {
-          const entryItems = [
-            {
-              icon: "🍔",
-              label: "Food",
-              amount: "$28.50",
-              stackValues: ["45.00", "32.00", "22.00", "15.00"]
-            },
-            {
-              icon: "☕",
-              label: "Coffee",
-              amount: "$6.20",
-              stackValues: ["41.25", "29.80", "25.40", "11.90"]
-            },
-            {
-              icon: "⛽",
-              label: "Fuel",
-              amount: "$42.00",
-              stackValues: ["58.70", "34.20", "27.10", "18.30"]
-            },
-            {
-              icon: "🛒",
-              label: "Groceries",
-              amount: "$71.80",
-              stackValues: ["79.95", "67.00", "60.50", "15.00"]
-            }
-          ];
-
-          let entryIndex = 0;
-
-          const applyEntryItem = (item) => {
-            entryIcon.textContent = item.icon;
-            entryLabel.textContent = item.label;
-            entryAmount.textContent = item.amount;
-            if (priceCards.length && item.stackValues) {
-              priceCards.forEach((card, index) => {
-                const valueEl = card.querySelector("em");
-                if (!valueEl) return;
-                valueEl.textContent = item.stackValues[index] || valueEl.textContent;
-                card.classList.add("is-updating");
-                setTimeout(() => card.classList.remove("is-updating"), 230);
-              });
-            }
-          };
-
-          applyEntryItem(entryItems[0]);
-
-          if (!reduceMotion) {
-            setInterval(() => {
-              entryPill.classList.add("is-updating");
-              setTimeout(() => {
-                entryIndex = (entryIndex + 1) % entryItems.length;
-                applyEntryItem(entryItems[entryIndex]);
-                entryPill.classList.remove("is-updating");
-              }, 180);
-            }, 1800);
-          }
-        }
-
-        if (habitCells.length) {
-          if (reduceMotion) {
-            habitCells.forEach((cell) => {
-              cell.textContent = "✓";
-              cell.classList.add("is-checked");
-            });
-          } else {
-            habitCells.forEach((cell) => {
-              cell.textContent = "";
-              cell.classList.remove("is-checked");
-            });
-
-            let tickIndex = 0;
-
-            setInterval(() => {
-              habitCells.forEach((cell, index) => {
-                const checked = index <= tickIndex;
-                cell.textContent = checked ? "✓" : "";
-                cell.classList.toggle("is-checked", checked);
-              });
-              tickIndex = (tickIndex + 1) % habitCells.length;
-            }, 320);
-          }
-        }
-
-        if (minimalScreens.length === 3) {
-          const roleClasses = ["minimal-screen-left", "minimal-screen-center", "minimal-screen-right"];
-
-          const getCurrentRole = (img) =>
-            roleClasses.find((roleClass) => img.classList.contains(roleClass)) || "minimal-screen-left";
-
-          const applyRoles = () => {
-            minimalScreens.forEach((img) => {
-              img.classList.remove(...roleClasses);
-              img.classList.add(img.dataset.role);
-            });
-          };
-
-          minimalScreens.forEach((img) => {
-            img.dataset.role = getCurrentRole(img);
-          });
-
-          applyRoles();
-
-          if (!reduceMotion) {
-            setInterval(() => {
-              minimalScreens.forEach((img) => {
-                const currentRole = img.dataset.role;
-                if (currentRole === "minimal-screen-left") {
-                  img.dataset.role = "minimal-screen-right";
-                } else if (currentRole === "minimal-screen-center") {
-                  img.dataset.role = "minimal-screen-left";
-                } else {
-                  img.dataset.role = "minimal-screen-center";
-                }
-              });
-              applyRoles();
-            }, 2600);
-          }
-        }
-
-        if (askInput && askMessagePill && sentMessageText && sendButton) {
-          const phrases = askInput.dataset.typing
-            .split("|")
-            .map((item) => item.trim())
-            .filter(Boolean);
-
-          if (phrases.length) {
-            if (reduceMotion) {
-              askInput.textContent = phrases[0];
-              sentMessageText.textContent = phrases[0];
-              askMessagePill.classList.add("is-visible");
-            } else {
-              let phraseIndex = 0;
-              let charIndex = 0;
-
-              const runCycle = () => {
-                const phrase = phrases[phraseIndex];
-                askInput.textContent = "";
-                charIndex = 0;
-
-                const typeStep = () => {
-                  charIndex += 1;
-                  askInput.textContent = phrase.slice(0, charIndex);
-                  if (charIndex < phrase.length) {
-                    setTimeout(typeStep, 40);
-                    return;
-                  }
-
-                  setTimeout(() => {
-                    sendButton.classList.add("is-sending");
-                    setTimeout(() => sendButton.classList.remove("is-sending"), 520);
-
-                    sentMessageText.textContent = phrase;
-                    askMessagePill.classList.remove("is-leaving");
-                    askMessagePill.classList.add("is-visible");
-                    askInput.textContent = "";
-
-                    setTimeout(() => {
-                      askMessagePill.classList.add("is-leaving");
-                    }, 1000);
-
-                    setTimeout(() => {
-                      askMessagePill.classList.remove("is-visible", "is-leaving");
-                      phraseIndex = (phraseIndex + 1) % phrases.length;
-                      setTimeout(runCycle, 520);
-                    }, 1820);
-                  }, 1000);
-                };
-
-                typeStep();
-              };
-
-              setTimeout(runCycle, 450);
-            }
-          }
-        }
-
-        const navToggle = document.querySelector('.nav-toggle');
-        const siteNav = document.querySelector('.site-nav');
-        if (navToggle && siteNav) {
-          navToggle.addEventListener('click', () => {
-            const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-            navToggle.setAttribute('aria-expanded', String(!expanded));
-            siteNav.classList.toggle('is-open', !expanded);
-          });
-          siteNav.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-              navToggle.setAttribute('aria-expanded', 'false');
-              siteNav.classList.remove('is-open');
-            });
-          });
-        }
-
-      })();
-    </script>
-  </body>
+<script>
+  /* the hero film's pause button: the film loops muted; this stops and starts it, and it rests under reduced motion */
+  (() => {
+    const v = document.querySelector('[data-film-loop]');
+    const b = document.querySelector('[data-film-toggle]');
+    if (!v || !b) return;
+    const label = b.querySelector('[data-film-label]');
+    const set = (playing) => { b.setAttribute('aria-pressed', String(playing)); label.textContent = playing ? 'Pause the scan' : 'Play the scan'; };
+    if (matchMedia('(prefers-reduced-motion: reduce), (max-width: 639px)').matches) { v.removeAttribute('autoplay'); v.pause(); set(false); }
+    b.addEventListener('click', () => { if (v.paused) { v.play(); set(true); } else { v.pause(); set(false); } });
+  })();
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
 </html>
